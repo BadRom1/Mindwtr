@@ -74,7 +74,7 @@
     "desktop:web": "bun run --filter mindwtr dev:vite",
     "desktop:build": "bun run --filter mindwtr build",
     "desktop:web:build": "bun run --filter mindwtr build:vite",
-    "test": "bun run --filter @mindwtr/core test && bun run --filter mindwtr test && bun run --filter mobile test && bun run --filter mindwtr-cloud test",
+    "test": "bun run --filter @mindwtr/core test && bun run --filter mindwtr test && bun run --filter mobile test && bun run --filter mindwtr-cloud test && bun run --filter mindwtr-mcp-http test",
     "test:perf": "bun run --filter @mindwtr/core test:perf && bun --cwd apps/mobile test tests/large-store-performance.test.tsx",
     "typecheck": "bun run typecheck:desktop && bun run typecheck:mobile",
     "typecheck:desktop": "bunx tsc --noEmit -p apps/desktop/tsconfig.json",
@@ -89,6 +89,7 @@
     "mindwtr:cli": "bun run scripts/mindwtr-cli.ts --",
     "mindwtr:api": "bun run scripts/mindwtr-api.ts --",
     "mindwtr:mcp": "bun run --filter mindwtr-mcp-server dev --",
+    "mindwtr:mcp-http": "bun run --filter mindwtr-mcp-http dev --",
     "set-version": "bun run scripts/set-version.ts"
   },
   "devDependencies": {

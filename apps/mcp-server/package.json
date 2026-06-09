@@ -8,6 +8,12 @@
   "bin": {
     "mindwtr-mcp": "dist/index.js"
   },
+  "exports": {
+    ".": "./dist/index.js",
+    "./tools": "./src/tools.ts",
+    "./service-types": "./src/service-types.ts",
+    "./errors": "./src/errors.ts"
+  },
   "scripts": {
     "dev": "bun src/index.ts",
     "build": "bun build src/index.ts --target node --format esm --outfile dist/index.js --external:better-sqlite3 --external:bun:sqlite",

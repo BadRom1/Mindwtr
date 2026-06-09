@@ -76,14 +76,14 @@
     },
     "apps/cloud": {
       "name": "mindwtr-cloud",
-      "version": "0.9.8",
+      "version": "0.9.9",
       "dependencies": {
         "@mindwtr/core": "workspace:*",
       },
     },
     "apps/desktop": {
       "name": "mindwtr",
-      "version": "0.9.8",
+      "version": "0.9.9",
       "dependencies": {
         "@dnd-kit/core": "^6.1.0",
         "@dnd-kit/sortable": "^8.0.0",
@@ -131,9 +131,18 @@
         "vitest-axe": "^0.1.0",
       },
     },
+    "apps/mcp-http": {
+      "name": "mindwtr-mcp-http",
+      "version": "0.9.9",
+      "dependencies": {
+        "@mindwtr/core": "workspace:*",
+        "@modelcontextprotocol/sdk": "^1.29.0",
+        "mindwtr-mcp-server": "workspace:*",
+      },
+    },
     "apps/mcp-server": {
       "name": "mindwtr-mcp-server",
-      "version": "0.9.8",
+      "version": "0.9.9",
       "bin": {
         "mindwtr-mcp": "dist/index.js",
       },
@@ -146,7 +155,7 @@
     },
     "apps/mobile": {
       "name": "mobile",
-      "version": "0.9.8",
+      "version": "0.9.9",
       "dependencies": {
         "@babel/runtime": "^7.28.4",
         "@expo/metro-runtime": "^6.1.2",
@@ -231,7 +240,7 @@
     },
     "packages/core": {
       "name": "@mindwtr/core",
-      "version": "0.9.8",
+      "version": "0.9.9",
       "dependencies": {
         "@babel/runtime": "^7.28.4",
         "chrono-node": "^2.9.0",
@@ -2059,6 +2068,8 @@
     "mindwtr": ["mindwtr@workspace:apps/desktop"],
 
     "mindwtr-cloud": ["mindwtr-cloud@workspace:apps/cloud"],
+
+    "mindwtr-mcp-http": ["mindwtr-mcp-http@workspace:apps/mcp-http"],
 
     "mindwtr-mcp-server": ["mindwtr-mcp-server@workspace:apps/mcp-server"],
 

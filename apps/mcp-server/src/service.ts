@@ -26,19 +26,11 @@ import {
   listSections,
   listTasks,
   type AddTaskInput,
-  type Area,
-  type GetSectionInput,
-  type GetTaskInput,
-  type GetProjectInput,
-  type ListSectionsInput,
-  type ListTasksInput,
-  type Project,
-  type Section,
   type Task,
-  type TaskRow,
   type UpdateTaskInput,
 } from './queries.js';
 import { runCoreService } from './core-adapter.js';
+import type { MindwtrService } from './service-types.js';
 
 const filterUndefined = <T extends Record<string, unknown>>(obj: T): Partial<T> => {
   const result: Partial<T> = {};
@@ -164,59 +156,15 @@ const buildTaskUpdates = (input: UpdateTaskInput): Partial<Task> => {
   return updates;
 };
 
-export type AddProjectInput = {
-  title: string;
-  color?: string;
-  status?: CoreProject['status'];
-  areaId?: string | null;
-  isSequential?: boolean;
-  isFocused?: boolean;
-  dueDate?: string | null;
-  reviewAt?: string | null;
-  supportNotes?: string | null;
-};
-
-export type UpdateProjectInput = {
-  id: string;
-  title?: string;
-  color?: string | null;
-  status?: CoreProject['status'];
-  areaId?: string | null;
-  isSequential?: boolean;
-  isFocused?: boolean;
-  dueDate?: string | null;
-  reviewAt?: string | null;
-  supportNotes?: string | null;
-};
-
-export type AddAreaInput = {
-  name: string;
-  color?: string;
-  icon?: string;
-};
-
-export type UpdateAreaInput = {
-  id: string;
-  name?: string;
-  color?: string | null;
-  icon?: string | null;
-};
-
-export type AddSectionInput = {
-  projectId: string;
-  title: string;
-  description?: string | null;
-  order?: number;
-  isCollapsed?: boolean;
-};
-
-export type UpdateSectionInput = {
-  id: string;
-  title?: string;
-  description?: string | null;
-  order?: number;
-  isCollapsed?: boolean;
-};
+export type {
+  AddAreaInput,
+  AddProjectInput,
+  AddSectionInput,
+  MindwtrService,
+  UpdateAreaInput,
+  UpdateProjectInput,
+  UpdateSectionInput,
+} from './service-types.js';
 
 const validateProjectTitle = (title: string): string => {
   const trimmed = title.trim();
@@ -249,31 +197,6 @@ const validateSectionTitle = (title: string): string => {
     throw new ValidationError(`Section title too long (max ${MAX_TASK_TITLE_LENGTH} characters)`);
   }
   return trimmed;
-};
-
-export type MindwtrService = {
-  listTasks: (input: ListTasksInput) => Promise<TaskRow[]>;
-  listProjects: () => Promise<Project[]>;
-  listSections: (input?: ListSectionsInput) => Promise<Section[]>;
-  listAreas: () => Promise<Area[]>;
-  getTask: (input: GetTaskInput) => Promise<TaskRow>;
-  getProject: (input: GetProjectInput) => Promise<Project>;
-  getSection: (input: GetSectionInput) => Promise<Section>;
-  addTask: (input: AddTaskInput) => Promise<Task>;
-  updateTask: (input: UpdateTaskInput) => Promise<Task>;
-  completeTask: (id: string) => Promise<Task>;
-  deleteTask: (id: string) => Promise<Task>;
-  restoreTask: (id: string) => Promise<Task>;
-  addProject: (input: AddProjectInput) => Promise<Project>;
-  updateProject: (input: UpdateProjectInput) => Promise<Project>;
-  deleteProject: (id: string) => Promise<Project>;
-  addSection: (input: AddSectionInput) => Promise<Section>;
-  updateSection: (input: UpdateSectionInput) => Promise<Section>;
-  deleteSection: (id: string) => Promise<Section>;
-  addArea: (input: AddAreaInput) => Promise<Area>;
-  updateArea: (input: UpdateAreaInput) => Promise<Area>;
-  deleteArea: (id: string) => Promise<Area>;
-  close: () => Promise<void>;
 };
 
 export const createService = (options: DbOptions, deps: ServiceDeps = defaultServiceDeps): MindwtrService => {
